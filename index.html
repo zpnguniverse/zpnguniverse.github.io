@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZPNG Universe · Your Shorts factory on autopilot</title>
+<meta name="description" content="Your AI writes, animates, uploads and schedules faceless YouTube Shorts. One-time payment.">
+<meta name="theme-color" content="#0a0c13">
+<link rel="icon" href="logo.jpg">
+<style>
+:root{
+  --bg:#0a0c13; --bg2:#10131d; --card:#141826; --line:#232a3d;
+  --blue:#3D8BFF; --yellow:#FFC23D; --green:#3DF5B0; --pink:#FF3DD8; --violet:#9B5CFF;
+  --text:#eef1fa; --muted:#9aa3bb;
+  --grad:linear-gradient(90deg,var(--blue),var(--pink) 45%,var(--yellow) 75%,var(--green));
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.4;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(600px 400px at 10% -5%,rgba(61,139,255,.18),transparent 70%),
+   radial-gradient(500px 400px at 100% 20%,rgba(255,61,216,.12),transparent 70%),
+   linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px,
+   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+section{padding:64px 0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+h2{font-size:clamp(30px,6.5vw,52px);line-height:1.04;font-weight:900;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:clamp(16px,2.2vw,19px);margin-top:12px;max-width:560px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:18px;line-height:1.1;text-align:center;text-decoration:none;color:#0a0c13;background:var(--grad);background-size:200% 100%;
+  box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 10px 40px -8px rgba(255,61,216,.6);transition:transform .15s,background-position .6s}
+.btn:hover{transform:translateY(-2px);background-position:100% 0}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:0 0 0 2px var(--line) inset}
+.btn.ghost:hover{box-shadow:0 0 0 2px var(--violet) inset}
+.btn.wide{width:100%;padding:0 16px;font-size:17px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,12,19,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px}
+.brand img{width:36px;height:36px;border-radius:50%}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;min-width:46px}
+.lang button.on{background:var(--text);color:var(--bg)}
+
+/* hero */
+.hero{padding:40px 0 30px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text);background:rgba(61,245,176,.08);border:1px solid rgba(61,245,176,.35);padding:7px 14px;border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(42px,10vw,88px);line-height:.98;font-weight:900;letter-spacing:-.035em;margin:20px auto 16px;max-width:900px}
+.hero .sub{margin-inline:auto;font-size:clamp(17px,2.6vw,21px)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 26px;max-width:780px}
+.chip{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chip b{color:var(--yellow)}
+.price-note{margin-top:12px;color:var(--muted);font-size:15px}
+.price-note b{color:var(--text)}
+
+/* marquee */
+.marquee{overflow:hidden;padding:30px 0 6px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.track.rev{animation-direction:reverse;margin-top:14px}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.phone{width:150px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.1);background:#000;position:relative}
+.phone img{width:100%;height:100%;object-fit:cover}
+.track .phone:nth-child(5n+1){border-color:rgba(61,139,255,.6)}
+.track .phone:nth-child(5n+2){border-color:rgba(255,61,216,.6)}
+.track .phone:nth-child(5n+3){border-color:rgba(255,194,61,.6)}
+.track .phone:nth-child(5n+4){border-color:rgba(61,245,176,.6)}
+.track .phone:nth-child(5n+5){border-color:rgba(155,92,255,.6)}
+
+/* demo */
+.demo>*,.styler>*,.loop>*{min-width:0}
+section,header{overflow-x:clip}
+.demo{display:grid;gap:30px;align-items:center}
+.term{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 30px 80px -30px rgba(61,139,255,.45);max-width:560px;width:100%;margin-inline:auto}
+.term .bar{display:flex;gap:6px;margin-bottom:16px}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a3146}
+.term .bar i:nth-child(1){background:var(--pink)}.term .bar i:nth-child(2){background:var(--yellow)}.term .bar i:nth-child(3){background:var(--green)}
+.msg{background:var(--bg2);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:16px;margin-left:auto;max-width:92%;min-height:52px}
+.msg .cur{display:inline-block;width:2px;height:1.1em;background:var(--green);vertical-align:-3px;animation:pulse .8s infinite}
+.steps-run{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sr{font-size:14px;font-weight:700;padding:8px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);color:#5b647d;transition:.3s}
+.sr.on{color:var(--bg);background:var(--c,var(--green));border-color:transparent;box-shadow:0 0 18px -2px var(--c,var(--green))}
+.done{display:flex;align-items:center;gap:14px;background:rgba(61,245,176,.08);border:1px solid rgba(61,245,176,.35);border-radius:16px;padding:12px;opacity:0;transform:translateY(8px);transition:.5s}
+.done.show{opacity:1;transform:none}
+.done img{width:54px;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
+.done b{display:block;font-size:16px}.done span{color:var(--muted);font-size:14px}
+
+/* styles carousel */
+.styler{display:grid;gap:26px;align-items:center;margin-top:34px}
+.stage{position:relative;width:min(300px,78vw);margin-inline:auto}
+.stage .phone{width:100%;border-radius:32px;border:3px solid var(--violet);box-shadow:0 0 0 6px rgba(155,92,255,.12),0 30px 80px -20px rgba(155,92,255,.6)}
+.stage .phone img{transition:opacity .25s}
+.tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;background:var(--text);color:var(--bg);font-weight:900;font-size:17px;padding:10px 18px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.tag em{font-style:normal;font-size:12px;font-weight:900;background:var(--violet);color:#fff;padding:3px 8px;border-radius:999px}
+.tag em.free{background:var(--green);color:var(--bg)}
+.ctrl{max-width:520px;margin-inline:auto;width:100%}
+.count{font-size:15px;color:var(--muted);margin:30px 0 10px;text-align:center}
+.count b{color:var(--text);font-size:22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--yellow),var(--green));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--violet);box-shadow:0 0 20px var(--violet)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid var(--violet)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:52px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.55;scroll-snap-align:center;background:#000;transition:.2s}
+.thumbs button.on{opacity:1;border-color:#fff;transform:translateY(-3px)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.arrows{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
+.arrows button:hover{border-color:var(--violet)}
+
+/* 3 steps */
+.three{display:grid;gap:16px;margin-top:34px;counter-reset:s}
+.step{text-align:left;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 24px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.step.in{opacity:1;transform:none}
+.step:nth-child(2){transition-delay:.15s}.step:nth-child(3){transition-delay:.3s}
+.step .n{font-size:72px;font-weight:900;line-height:.8;position:absolute;right:16px;top:14px;opacity:.12}
+.step .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;margin-bottom:16px;background:rgba(255,255,255,.04);border:1px solid var(--c);box-shadow:0 0 24px -6px var(--c)}
+.step h3{font-size:24px;font-weight:900;letter-spacing:-.01em}
+.step p{color:var(--muted);margin-top:6px;font-size:16px}
+.step::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--c);transition:width 1s .4s}
+.step.in::after{width:100%}
+
+/* loop ring */
+.loop{display:grid;gap:26px;align-items:center}
+.ring{position:relative;width:min(340px,72vw);aspect-ratio:1;margin-inline:auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring circle{transform-origin:50px 50px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .mid b{font-size:28px;font-weight:900;line-height:1}
+.ring .mid span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--bg);border:2px solid var(--c);color:var(--text);font-weight:800;font-size:13px;padding:7px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 0 16px -4px var(--c);transition:.3s}
+.node.hot{background:var(--c);color:var(--bg);transform:translate(-50%,-50%) scale(1.12)}
+
+/* plans */
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;max-width:420px;margin:30px auto 22px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:800;font-size:16px;padding:14px 10px;border-radius:999px;cursor:pointer;transition:.25s}
+.tabs button.on{background:var(--text);color:var(--bg)}
+.tabs button[data-plan=pro].on{background:var(--violet);color:#fff}
+.plans{display:grid;gap:18px;max-width:860px;margin-inline:auto}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:28px 22px;position:relative;display:none;animation:pop .35s}
+.plan.on{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.plan.basic{border-color:rgba(61,245,176,.5)}
+.plan.pro{border-color:var(--violet);box-shadow:0 30px 90px -30px rgba(155,92,255,.7);background:linear-gradient(180deg,rgba(155,92,255,.12),var(--card) 40%)}
+.plan .badge{position:absolute;top:-14px;left:22px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--violet);color:#fff}
+.plan h3{font-size:26px;font-weight:900}
+.plan .tl{color:var(--muted);font-size:15px;margin-top:2px}
+.amt{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px}
+.amt b{font-size:58px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.amt span{color:var(--muted);font-size:15px}
+.feats{list-style:none;margin:18px 0 24px;display:grid;gap:11px}
+.feats li{display:flex;gap:11px;font-size:16px;align-items:flex-start}
+.feats li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--green);color:var(--bg);margin-top:1px}
+.plan.pro .feats li::before{background:var(--violet);color:#fff}
+.feats li.plus{font-weight:800}
+.feats li.plus::before{content:"+";background:var(--yellow);color:var(--bg)}
+.fine{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+
+/* cost */
+.cost{max-width:620px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.row{display:grid;grid-template-columns:120px 1fr 70px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.row .b{height:14px;border-radius:999px;background:#2a3146;overflow:hidden}
+.row .b i{display:block;height:100%;width:0;border-radius:999px;background:var(--pink);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.row .v{text-align:right;font-weight:800;color:var(--muted)}
+.row.tot{border-top:1px solid var(--line);padding-top:12px;font-weight:900}
+.row.tot .v{color:var(--text)}
+.row.us .b i{background:var(--green);box-shadow:0 0 12px var(--green)}
+.row.us .v{color:var(--green)}
+
+/* requirements */
+.req{display:grid;gap:12px;margin-top:30px}
+.rq{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rq .e{font-size:30px;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:var(--bg2)}
+.rq b{display:block;font-size:17px}
+.rq span{color:var(--muted);font-size:14px}
+.rq.no{border-color:rgba(255,61,216,.4)}
+
+/* faq */
+.faq{max-width:760px;margin:30px auto 0;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s}
+details[open]{border-color:var(--violet)}
+summary{list-style:none;cursor:pointer;padding:18px 54px 18px 18px;font-weight:800;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-size:20px;transition:.25s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg);background:var(--violet)}
+details p{padding:0 18px 18px;color:var(--muted);font-size:16px}
+details p b{color:var(--text)}
+
+/* final */
+.final{text-align:center;padding:70px 0 40px}
+.final .btns{display:grid;gap:12px;max-width:420px;margin:26px auto 0}
+footer{border-top:1px solid var(--line);padding:26px 0 110px;color:#6d7690;font-size:12.5px;text-align:center}
+footer p+p{margin-top:6px}
+
+/* sticky buy bar (mobile) */
+.buybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(20,24,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;
+  transform:translateY(140%);transition:transform .35s}
+.buybar.show{transform:none}
+.buybar span{font-size:14px;color:var(--muted)}.buybar span b{color:var(--text);font-size:17px}
+.buybar .btn{min-height:48px;padding:0 22px;font-size:16px}
+
+@media (min-width:860px){
+  section{padding:96px 0}
+  .hero{padding:70px 0 40px}
+  .phone{width:180px}
+  .demo,.styler,.loop{grid-template-columns:1fr 1fr}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .req{grid-template-columns:repeat(3,1fr)}
+  .rq{flex-direction:column;align-items:flex-start}
+  .tabs{display:none}
+  .plans{grid-template-columns:1fr 1fr;align-items:start;margin-top:44px}
+  .plan{display:block;animation:none}
+  .buybar{left:auto;right:24px;bottom:24px;width:380px}
+  .final .btns{grid-template-columns:1fr 1fr;max-width:640px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.jpg" alt="ZPNG Universe">ZPNG Universe</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">EN</button>
+      <button data-lang="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill"><i></i><span data-i="pill">One-time payment · no subscription to us</span></span>
+    <h1 data-i="h1">Your YouTube channel. <span class="grad">On autopilot.</span></h1>
+    <p class="sub" data-i="hsub">Your AI writes, animates, uploads and schedules faceless Shorts. You do something else.</p>
+    <div class="chips">
+      <span class="chip" data-i="c1">🤖 Claude or ChatGPT</span>
+      <span class="chip" data-i="c2">💻 Mac &amp; Windows</span>
+      <span class="chip" data-i="c3">🎙️ Your voice or AI voice</span>
+      <span class="chip" data-i="c4">🎨 <b>15</b> styles</span>
+    </div>
+    <a class="btn" href="#plans" data-i="cta1">Get my factory →</a>
+    <p class="price-note" data-i="pn">From <b>$10.99</b> · instant access</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="t1"></div>
+    <div class="track rev" id="t2"></div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap demo">
+    <div>
+      <span class="kicker" data-i="k1">How it works</span>
+      <h2 data-i="h2a">One sentence.<br><span class="grad">One Short.</span></h2>
+      <p class="sub" data-i="s2a">Give it a topic — or let it find one. It does every step, then does it again tomorrow.</p>
+    </div>
+    <div class="term" id="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="msg"><span id="typed"></span><span class="cur"></span></div>
+      <div class="steps-run" id="run">
+        <span class="sr" style="--c:var(--blue)" data-i="r1">Research</span>
+        <span class="sr" style="--c:var(--violet)" data-i="r2">Script</span>
+        <span class="sr" style="--c:var(--pink)" data-i="r3">Voice</span>
+        <span class="sr" style="--c:var(--yellow)" data-i="r4">Animation</span>
+        <span class="sr" style="--c:var(--green)" data-i="r5">Subtitles</span>
+        <span class="sr" style="--c:var(--blue)" data-i="r6">Sound</span>
+        <span class="sr" style="--c:var(--violet)" data-i="r7">Self-check</span>
+        <span class="sr" style="--c:var(--pink)" data-i="r8">Upload</span>
+        <span class="sr" style="--c:var(--yellow)" data-i="r9">Schedule</span>
+      </div>
+      <div class="done" id="done">
+        <img src="r02.jpg" alt="">
+        <div><b data-i="dn">✓ Scheduled for 7:00 PM</b><span data-i="dn2">golf-dimples.mp4 · 0:52 · 9:16</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap center">
+    <span class="kicker" data-i="k2">The styles</span>
+    <h2 data-i="h2b">Slide. <span class="grad">Pick your look.</span></h2>
+    <p class="sub" data-i="s2b">Real frames from our own Shorts. Same story, any style.</p>
+  </div>
+  <div class="wrap styler">
+    <div class="stage">
+      <div class="phone"><img id="stImg" src="r01.jpg" alt=""></div>
+      <div class="tag"><span id="stName">3D World</span><em id="stBadge">PRO</em></div>
+    </div>
+    <div class="ctrl">
+      <p class="count"><b id="stNum">1</b> / <span id="stTot">15</span></p>
+      <input type="range" id="stRange" min="0" max="14" value="0" aria-label="Style">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap center">
+    <span class="kicker" data-i="k3">Getting started</span>
+    <h2 data-i="h2c">3 steps. <span class="grad">That simple.</span></h2>
+    <div class="three">
+      <div class="step" style="--c:var(--blue)"><span class="n">1</span><div class="ic">🛒</div><h3 data-i="p1">You buy</h3><p data-i="p1s">Instant access to your file.</p></div>
+      <div class="step" style="--c:var(--pink)"><span class="n">2</span><div class="ic">📎</div><h3 data-i="p2">Attach it to your AI</h3><p data-i="p2s">Drop the file into Claude or ChatGPT on your computer.</p></div>
+      <div class="step" style="--c:var(--green)"><span class="n">3</span><div class="ic">🚀</div><h3 data-i="p3">Start your factory</h3><p data-i="p3s">It asks a few simple questions and builds everything.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap loop">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3D8BFF"/><stop offset=".4" stop-color="#FF3DD8"/><stop offset=".7" stop-color="#FFC23D"/><stop offset="1" stop-color="#3DF5B0"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="none" stroke="url(#g)" stroke-width="1.6" stroke-dasharray="6 4"/></svg>
+      <div class="mid"><div><b data-i="day">Every day</b><span data-i="clicks">0 clicks</span></div></div>
+      <span class="node" style="left:50%;top:10%;--c:var(--blue)" data-i="l1">🔎 Finds</span>
+      <span class="node" style="left:90%;top:30%;--c:var(--violet)" data-i="l2">✍️ Writes</span>
+      <span class="node" style="left:74%;top:84%;--c:var(--pink)" data-i="l3">🎬 Creates</span>
+      <span class="node" style="left:26%;top:84%;--c:var(--yellow)" data-i="l4">⬆️ Uploads</span>
+      <span class="node" style="left:10%;top:30%;--c:var(--green)" data-i="l5">🗓️ Schedules</span>
+    </div>
+    <div>
+      <span class="kicker" data-i="k4">The daily loop</span>
+      <h2 data-i="h2d">Start with one channel. <span class="grad">Grow from there.</span></h2>
+      <p class="sub" data-i="s2d">It runs on your computer, every day. When one channel works, the same factory opens the next.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap center">
+    <span class="kicker" data-i="k5">Plans</span>
+    <h2 data-i="h2e">Pay once. <span class="grad">Make Shorts forever.</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button data-plan="pro" class="on">Autopilot Pro</button>
+      <button data-plan="basic">Autopilot</button>
+    </div>
+    <div class="plans">
+      <div class="plan pro on" data-plan="pro">
+        <span class="badge" data-i="best">Full universe</span>
+        <h3>Autopilot Pro</h3>
+        <p class="tl" data-i="x0">Everything in Autopilot, plus your own universe.</p>
+        <div class="amt"><b>$19.99</b><span data-i="once">one-time</span></div>
+        <ul class="feats">
+          <li class="plus" data-i="x1">Everything in Autopilot</li>
+          <li data-i="x2">3D world with characters (15 styles)</li>
+          <li data-i="x3">Sagas: characters that come back</li>
+          <li data-i="x4">Connected channels that share viewers</li>
+          <li data-i="x5">Metrics analysis that adjusts topics</li>
+          <li data-i="x6">Level up with ElevenLabs, Higgsfield &amp; more: we walk you through it (their plans are separate)</li>
+          <li data-i="x7">Cost analysis &amp; resource optimization</li>
+        </ul>
+        <a class="btn wide" href="https://zpnguniverse.gumroad.com/l/pro" data-i="buy2">Get Autopilot Pro — $19.99</a>
+      </div>
+      <div class="plan basic" data-plan="basic">
+        <h3>Autopilot</h3>
+        <p class="tl" data-i="b0">Your automatic video factory.</p>
+        <div class="amt"><b>$10.99</b><span data-i="once">one-time</span></div>
+        <ul class="feats">
+          <li data-i="b1">Guided start + viral niche research</li>
+          <li data-i="b2">$0 factory: script, voice, video</li>
+          <li data-i="b3">14 styles, synced subtitles &amp; sound</li>
+          <li data-i="b4">Checks every frame before delivery</li>
+          <li data-i="b5">Daily loop: uploads &amp; schedules itself</li>
+          <li data-i="b6">Unlimited channels</li>
+        </ul>
+        <a class="btn wide ghost" href="https://zpnguniverse.gumroad.com/l/autopilot" data-i="buy1">Get Autopilot — $10.99</a>
+      </div>
+    </div>
+    <p class="fine" data-i="fine">One-time payment · instant access · no subscription to us</p>
+
+    <div class="cost" id="cost">
+      <p style="font-weight:900;font-size:19px;margin-bottom:6px" data-i="cost">What a team would cost you</p>
+      <div class="row"><span data-i="t1">Scriptwriter</span><span class="b"><i data-w="14"></i></span><span class="v">$150</span></div>
+      <div class="row"><span data-i="t2">Voice actor</span><span class="b"><i data-w="11"></i></span><span class="v">$120</span></div>
+      <div class="row"><span data-i="t3">Animator</span><span class="b"><i data-w="47"></i></span><span class="v">$500</span></div>
+      <div class="row"><span data-i="t4">Editor</span><span class="b"><i data-w="28"></i></span><span class="v">$300</span></div>
+      <div class="row tot"><span data-i="t5">Team / month</span><span class="b"><i data-w="100"></i></span><span class="v">$1,070</span></div>
+      <div class="row us"><span>Autopilot</span><span class="b"><i data-w="2"></i></span><span class="v">$10.99</span></div>
+      <p class="fine" style="text-align:left" data-i="t6">Approximate freelance rates for ~8 Shorts a month. Autopilot is paid once.</p>
+    </div>
+  </div>
+</section>
+
+<section id="req">
+  <div class="wrap center">
+    <span class="kicker" data-i="k6">What you need</span>
+    <h2 data-i="h2f">Check this <span class="grad">before buying.</span></h2>
+    <div class="req" style="text-align:left">
+      <div class="rq"><span class="e">💻</span><div><b data-i="q1">A computer</b><span data-i="q1s">Mac or Windows.</span></div></div>
+      <div class="rq"><span class="e">🤖</span><div><b data-i="q2">Claude or ChatGPT desktop app</b><span data-i="q2s">Paid plan (~$20/month, paid to them).</span></div></div>
+      <div class="rq no"><span class="e">📵</span><div><b data-i="q3">Not on web or phone</b><span data-i="q3s">It only works in the desktop app.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap center">
+    <span class="kicker" data-i="k7">FAQ</span>
+    <h2 data-i="h2g">Questions.</h2>
+  </div>
+  <div class="wrap faq">
+    <details><summary data-i="f1">What exactly do I get?</summary><p data-i="f1a">A file you give to your AI. It guides you with simple questions, installs what it needs (asking first) and builds your factory.</p></details>
+    <details><summary data-i="f2">Do I need to know how to code or edit?</summary><p data-i="f2a">No. You talk to your AI in plain words. It does the rest.</p></details>
+    <details><summary data-i="f3">Does it work on my phone or the website?</summary><p data-i="f3a">No. It needs a <b>computer (Mac or Windows)</b> with the <b>desktop app</b> of Claude or ChatGPT.</p></details>
+    <details><summary data-i="f4">Anything else to pay?</summary><p data-i="f4a">Only your AI plan: <b>Claude Pro or ChatGPT Plus</b> (~$20/month, paid to them). The $0 factory is free to run.</p></details>
+    <details><summary data-i="f5">Can I use my own voice?</summary><p data-i="f5a">Yes. Record it on your phone and it syncs every word. Or use a free AI voice.</p></details>
+    <details><summary data-i="f6">Which languages?</summary><p data-i="f6a">Any language you ask for: script, voice and subtitles.</p></details>
+    <details><summary data-i="f7">Does it upload to YouTube by itself?</summary><p data-i="f7a">Yes. You connect your channel once. Then it uploads and schedules on its own.</p></details>
+    <details><summary data-i="f8">Are the videos mine?</summary><p data-i="f8a">Yes, post them on your channels. The factory is for your use only: no reselling or sharing.</p></details>
+    <details><summary data-i="f9">Can I get a refund?</summary><p data-i="f9a"><b>All sales final.</b> Please check the requirements before buying.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="logo.jpg" alt="" style="width:84px;height:84px;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 40px rgba(155,92,255,.6)">
+    <h2 data-i="h2h">Your next Short? <span class="grad">Your AI makes it.</span></h2>
+    <div class="btns">
+      <a class="btn ghost" href="https://zpnguniverse.gumroad.com/l/autopilot" data-i="buy1">Get Autopilot — $10.99</a>
+      <a class="btn" href="https://zpnguniverse.gumroad.com/l/pro" data-i="buy2">Get Autopilot Pro — $19.99</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p data-i="disc">Results depend on your channel, your topics and how often you post. We don't guarantee views, subscribers or income.</p>
+    <p>© 2026 ZPNG Universe · @zpnguniverse</p>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar">
+  <span data-i="bb">From <b>$10.99</b> · one-time</span>
+  <a class="btn" href="#plans" data-i="bbb">See plans</a>
+</div>
+
+<script>
+(function(){
+/* ---------- i18n ---------- */
+var ES={
+ pill:"Pago único · sin suscripción con nosotros",
+ h1:'Tu canal de YouTube. <span class="grad">En piloto automático.</span>',
+ hsub:"Tu IA escribe, anima, sube y programa Shorts sin dar la cara. Tú haces otra cosa.",
+ c1:"🤖 Claude o ChatGPT",c2:"💻 Mac y Windows",c3:"🎙️ Tu voz o voz IA",c4:"🎨 <b>15</b> estilos",
+ cta1:"Quiero mi fábrica →",pn:"Desde <b>$10.99</b> · acceso inmediato",
+ k1:"Cómo funciona",h2a:'Una frase.<br><span class="grad">Un Short.</span>',
+ s2a:"Dale un tema, o deja que lo encuentre. Hace cada paso, y mañana lo vuelve a hacer.",
+ r1:"Investiga",r2:"Guion",r3:"Voz",r4:"Animación",r5:"Subtítulos",r6:"Sonido",r7:"Autorrevisión",r8:"Sube",r9:"Programa",
+ dn:"✓ Programado a las 7:00 p. m.",dn2:"golf-hoyuelos.mp4 · 0:52 · 9:16",
+ k2:"Los estilos",h2b:'Desliza. <span class="grad">Elige tu look.</span>',s2b:"Fotogramas reales de nuestros Shorts. La misma historia, en cualquier estilo.",
+ k3:"Para empezar",h2c:'3 pasos. <span class="grad">Así de simple.</span>',
+ p1:"Compras",p1s:"Acceso inmediato a tu archivo.",
+ p2:"Adjuntas el archivo a tu IA",p2s:"Lo sueltas en Claude o ChatGPT en tu ordenador.",
+ p3:"Empiezas con tu fábrica",p3s:"Te hace unas preguntas simples y lo monta todo.",
+ day:"Cada día",clicks:"0 clics",l1:"🔎 Busca",l2:"✍️ Escribe",l3:"🎬 Crea",l4:"⬆️ Sube",l5:"🗓️ Programa",
+ k4:"El loop diario",h2d:'Empieza con un canal. <span class="grad">Crece desde ahí.</span>',
+ s2d:"Funciona en tu ordenador, cada día. Cuando un canal funciona, la misma fábrica abre el siguiente.",
+ k5:"Planes",h2e:'Pagas una vez. <span class="grad">Shorts para siempre.</span>',
+ b0:"Tu fábrica de videos automática.",once:"pago único",
+ b1:"Arranque guiado + investigación de nichos virales",b2:"Fábrica a $0: guion, voz y video",b3:"14 estilos, subtítulos y sonido sincronizados",
+ b4:"Revisa cada fotograma antes de entregar",b5:"Loop diario: sube y programa solo",b6:"Canales ilimitados",
+ buy1:"Quiero Autopilot — $10.99",buy2:"Quiero Autopilot Pro — $19.99",
+ best:"Universo completo",x0:"Todo lo de Autopilot y además tu propio universo.",
+ x1:"Todo lo de Autopilot",x2:"Mundo 3D con personajes (15 estilos)",x3:"Sagas: personajes que vuelven",x4:"Canales conectados que comparten público",
+ x5:"Análisis de métricas que ajusta los temas",x6:"Sube de nivel con ElevenLabs, Higgsfield y más: te guiamos paso a paso (sus planes van aparte)",x7:"Análisis de costos y optimización de recursos",
+ fine:"Pago único · acceso inmediato · sin suscripción con nosotros",
+ cost:"Lo que te costaría un equipo",t1:"Guionista",t2:"Locutor",t3:"Animador",t4:"Editor",t5:"Equipo / mes",
+ t6:"Tarifas orientativas de freelancers para unos 8 Shorts al mes. Autopilot se paga una vez.",
+ k6:"Lo que necesitas",h2f:'Revísalo <span class="grad">antes de comprar.</span>',
+ q1:"Un ordenador",q1s:"Mac o Windows.",q2:"App de escritorio de Claude o ChatGPT",q2s:"Plan de pago (~$20/mes, que pagas a ellos).",
+ q3:"No en la web ni en el móvil",q3s:"Solo funciona en la app de escritorio.",
+ k7:"Preguntas",h2g:"Preguntas.",
+ f1:"¿Qué recibo exactamente?",f1a:"Un archivo que le das a tu IA. Te guía con preguntas simples, instala lo que necesita (pidiendo permiso) y monta tu fábrica.",
+ f2:"¿Tengo que saber programar o editar?",f2a:"No. Hablas con tu IA con palabras normales. Ella hace el resto.",
+ f3:"¿Funciona en el móvil o en la web?",f3a:"No. Necesita un <b>ordenador (Mac o Windows)</b> con la <b>app de escritorio</b> de Claude o ChatGPT.",
+ f4:"¿Hay que pagar algo más?",f4a:"Solo tu plan de IA: <b>Claude Pro o ChatGPT Plus</b> (~$20/mes, que pagas a ellos). La fábrica a $0 es gratis de usar.",
+ f5:"¿Puedo usar mi propia voz?",f5a:"Sí. Grábala con el móvil y sincroniza cada palabra. O usa una voz IA gratis.",
+ f6:"¿En qué idiomas?",f6a:"En el que pidas: guion, voz y subtítulos.",
+ f7:"¿Sube los videos a YouTube sola?",f7a:"Sí. Conectas tu canal una vez. Después sube y programa sola.",
+ f8:"¿Los videos son míos?",f8a:"Sí, publícalos en tus canales. La fábrica es solo para tu uso: no se puede revender ni compartir.",
+ f9:"¿Puedo pedir un reembolso?",f9a:"<b>Todas las ventas son finales.</b> Revisa los requisitos antes de comprar.",
+ h2h:'¿Tu próximo Short? <span class="grad">Lo hace tu IA.</span>',
+ disc:"Los resultados dependen de tu canal, tus temas y cuánto publiques. No garantizamos vistas, suscriptores ni ingresos.",
+ bb:"Desde <b>$10.99</b> · pago único",bbb:"Ver planes"
+};
+var PROMPT={en:"Make me a Short: why do golf balls have dimples?",es:"Hazme un Short: ¿por qué las pelotas de golf tienen hoyuelos?"};
+var nodes=[].slice.call(document.querySelectorAll('[data-i]'));
+nodes.forEach(function(n){n.dataset.en=n.innerHTML});
+var lang='en';
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  nodes.forEach(function(n){var k=n.dataset.i;n.innerHTML=(l==='es'&&ES[k]!=null)?ES[k]:n.dataset.en});
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
+  document.title=l==='es'?'ZPNG Universe · Tu fábrica de Shorts en piloto automático':'ZPNG Universe · Your Shorts factory on autopilot';
+  try{localStorage.setItem('zpng-lang',l)}catch(e){}
+  showStyle(cur,true);restartDemo();
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+
+/* ---------- marquee ---------- */
+function fill(id,arr){var t=document.getElementById(id),h='';arr.concat(arr).forEach(function(n){h+='<div class="phone"><img loading="lazy" src="'+n+'.jpg" alt=""></div>'});t.innerHTML=h}
+fill('t1',['r01','r03','r04','r05','r06','r07','r08']);
+fill('t2',['r09','r10','r11','r12','r13','r14','r02']);
+
+/* ---------- styles ---------- */
+var S=[
+ ['r01','3D World','Mundo 3D',1],['r12','3D · Saga','3D · Saga',1],['r02','3D · Sports','3D · Deportes',1],
+ ['i1','Illustrated','Ilustrado',0],['s08','Neon','Neón',0],['s11','Chalkboard','Pizarra',0],['s01','Clay','Plastilina',0],
+ ['s02','Clay Night','Plastilina noche',0],['s04','Home','Casa',0],['s06','Midnight','Medianoche',0],['s09','Paper','Papel',0],
+ ['s10','Sticker','Pegatina',0],['s05','Graphite','Grafito',0],['s03','Blush','Rubor',0],['s13','Ink','Tinta',0]
+];
+var cur=0,img=document.getElementById('stImg'),rng=document.getElementById('stRange'),th=document.getElementById('thumbs');
+rng.max=S.length-1;document.getElementById('stTot').textContent=S.length;
+th.innerHTML=S.map(function(s,i){return '<button data-k="'+i+'" aria-label="'+s[1]+'"><img loading="lazy" src="'+s[0]+'.jpg" alt=""></button>'}).join('');
+S.forEach(function(s){var p=new Image();p.src=''+s[0]+'.jpg'});
+function showStyle(i,quiet){
+  cur=(i+S.length)%S.length;var s=S[cur];
+  if(!quiet){img.style.opacity=0;setTimeout(function(){img.src=''+s[0]+'.jpg';img.style.opacity=1},150)}else img.src=''+s[0]+'.jpg';
+  document.getElementById('stName').textContent=lang==='es'?s[2]:s[1];
+  var b=document.getElementById('stBadge');b.textContent=s[3]?'PRO':(lang==='es'?'INCLUIDO':'INCLUDED');b.className=s[3]?'':'free';
+  document.getElementById('stNum').textContent=cur+1;rng.value=cur;
+  th.querySelectorAll('button').forEach(function(x,k){x.classList.toggle('on',k===cur)});
+  var on=th.children[cur];if(on&&!quiet)th.scrollTo({left:on.offsetLeft-th.clientWidth/2+on.clientWidth/2,behavior:'smooth'});
+}
+rng.oninput=function(){showStyle(+rng.value);stopAuto()};
+th.onclick=function(e){var b=e.target.closest('button');if(b){showStyle(+b.dataset.k);stopAuto()}};
+document.getElementById('prev').onclick=function(){showStyle(cur-1);stopAuto()};
+document.getElementById('next').onclick=function(){showStyle(cur+1);stopAuto()};
+var sx=null;img.parentNode.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+img.parentNode.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){showStyle(cur+(d<0?1:-1));stopAuto()}sx=null});
+var auto=setInterval(function(){showStyle(cur+1)},2600);function stopAuto(){clearInterval(auto)}
+showStyle(0,true);
+
+/* ---------- demo (typing + steps) ---------- */
+var typed=document.getElementById('typed'),srs=[].slice.call(document.querySelectorAll('.sr')),done=document.getElementById('done'),timers=[],demoOn=false;
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function restartDemo(){if(demoOn){clearT();runDemo()}}
+function runDemo(){
+  clearT();typed.textContent='';srs.forEach(function(s){s.classList.remove('on')});done.classList.remove('show');
+  var txt=PROMPT[lang],t=0;
+  for(var i=1;i<=txt.length;i++)(function(i){timers.push(setTimeout(function(){typed.textContent=txt.slice(0,i)},t+=38))})(i);
+  t+=400;srs.forEach(function(s){timers.push(setTimeout(function(){s.classList.add('on')},t+=380))});
+  timers.push(setTimeout(function(){done.classList.add('show')},t+=400));
+  timers.push(setTimeout(runDemo,t+3500));
+}
+
+/* ---------- loop ring ---------- */
+var ln=[].slice.call(document.querySelectorAll('.node')),li=0;
+setInterval(function(){ln.forEach(function(n,k){n.classList.toggle('hot',k===li)});li=(li+1)%ln.length},900);
+
+/* ---------- plan tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.plan').forEach(function(p){p.classList.toggle('on',p.dataset.plan===b.dataset.plan)});
+}});
+
+/* ---------- reveal on scroll ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var t=e.target;
+  if(t.id==='term'){if(!demoOn){demoOn=true;runDemo()}}
+  else if(t.id==='cost'){t.querySelectorAll('.b i').forEach(function(i){i.style.width=i.dataset.w+'%'})}
+  else t.classList.add('in');
+  io.unobserve(t);
+})},{threshold:0,rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.step,#term,#cost').forEach(function(n){io.observe(n)});
+
+/* ---------- sticky buy bar ---------- */
+var bar=document.getElementById('buybar'),hero=document.querySelector('.hero'),plans=document.getElementById('plans'),fin=document.querySelector('.final');
+function onScroll(){
+  var y=window.scrollY,h=hero.offsetHeight,inPlans=plans.getBoundingClientRect(),inFin=fin.getBoundingClientRect(),vh=innerHeight;
+  var hide=(inPlans.top<vh*.6&&inPlans.bottom>vh*.4)||inFin.top<vh;
+  bar.classList.toggle('show',y>h*.7&&!hide);
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- initial language ---------- */
+var q=(location.search.match(/lang=(en|es)/)||[])[1],saved=null;try{saved=localStorage.getItem('zpng-lang')}catch(e){}
+if(q||saved==='es')setLang(q||saved);
+})();
+</script>
+</body>
+</html>
