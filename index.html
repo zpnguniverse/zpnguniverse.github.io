@@ -42,6 +42,7 @@ h2{font-size:clamp(30px,6.5vw,52px);line-height:1.04;font-weight:900;letter-spac
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--text);box-shadow:0 0 0 2px var(--line) inset}
 .btn.ghost:hover{box-shadow:0 0 0 2px var(--violet) inset}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn.wide{width:100%;padding:0 16px;font-size:17px}
 
 /* nav */
@@ -254,7 +255,10 @@ footer p+p{margin-top:6px}
       <span class="chip" data-i="c3">🎙️ Your voice or AI voice</span>
       <span class="chip" data-i="c4">🎨 <b>15</b> styles</span>
     </div>
-    <a class="btn" href="#plans" data-i="cta1">Get my factory →</a>
+    <div class="ctas">
+      <a class="btn" href="#plans" data-i="cta1">Get my factory →</a>
+      <a class="btn ghost" id="guia" href="zpng-guia-gratis-en.pdf" download target="_blank" rel="noopener" data-i="cta2">📘 Free guide</a>
+    </div>
     <p class="price-note" data-i="pn">From <b>$10.99</b> · instant access</p>
   </div>
   <div class="marquee" aria-hidden="true">
@@ -461,7 +465,7 @@ var ES={
  h1:'Tu canal de YouTube. <span class="grad">En piloto automático.</span>',
  hsub:"Tu IA escribe, anima, sube y programa Shorts sin dar la cara. Tú haces otra cosa.",
  c1:"🤖 Claude o ChatGPT",c2:"💻 Mac y Windows",c3:"🎙️ Tu voz o voz IA",c4:"🎨 <b>15</b> estilos",
- cta1:"Quiero mi fábrica →",pn:"Desde <b>$10.99</b> · acceso inmediato",
+ cta1:"Quiero mi fábrica →",cta2:"📘 Guía gratis",pn:"Desde <b>$10.99</b> · acceso inmediato",
  k1:"Cómo funciona",h2a:'Una frase.<br><span class="grad">Un Short.</span>',
  s2a:"Dale un tema, o deja que lo encuentre. Hace cada paso, y mañana lo vuelve a hacer.",
  r1:"Investiga",r2:"Guion",r3:"Voz",r4:"Animación",r5:"Subtítulos",r6:"Sonido",r7:"Autorrevisión",r8:"Sube",r9:"Programa",
@@ -511,6 +515,7 @@ function setLang(l){
   nodes.forEach(function(n){var k=n.dataset.i;n.innerHTML=(l==='es'&&ES[k]!=null)?ES[k]:n.dataset.en});
   document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
   document.title=l==='es'?'ZPNG Universe · Tu fábrica de Shorts en piloto automático':'ZPNG Universe · Your Shorts factory on autopilot';
+  var g=document.getElementById('guia');if(g)g.href='zpng-guia-gratis-'+l+'.pdf';
   try{localStorage.setItem('zpng-lang',l)}catch(e){}
   showStyle(cur,true);restartDemo();
 }
